@@ -1810,6 +1810,7 @@ dependencies = [
  "icu_segmenter",
  "ndk-sys",
  "once_cell",
+ "pkg-config",
  "quick-xml 0.36.2",
  "sbr-macros",
  "sbr-rasterize",
@@ -1855,6 +1856,9 @@ dependencies = [
 [[package]]
 name = "text-sys"
 version = "0.1.0"
+dependencies = [
+ "pkg-config",
+]
 
 [[package]]
 name = "thiserror"

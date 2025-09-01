@@ -100,6 +100,17 @@ fn setup_aliases_and_link_libraries_for_features(target: &Target, features: &Fea
 
     if target.unix && features.is_enabled(FEATURE_FP_FONTCONFIG) {
         enable_fp_alias("fontconfig");
+
+        if let Some(lib_path_from_env) = std::env::var_os("FONTCONFIG_LIBRARY_PATH") {
+            println!("cargo::rustc-link-search={}", lib_path_from_env.display());
+        } else if let Ok(pkg_config_info) = pkg_config::Config::new().probe("fontconfig") {
+            for lib_path in pkg_config_info.link_paths {
+                println!("cargo::rustc-link-search={}", lib_path.display());
+            }
+        } else {
+            // rely on default paths
+        }
+
         println!("cargo::rustc-link-lib=fontconfig");
     }
 

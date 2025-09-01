@@ -53,6 +53,9 @@ windows-core = "0.61"
 [target.'cfg(target_os = "android")'.dependencies]
 ndk-sys = { version = "0.6" }
 
+[build-dependencies]
+pkg-config = { workspace = true }
+
 [profile.release]
 panic = "abort"
 
@@ -67,11 +70,13 @@ members = [
   "sbr-rasterize",
   "sbr-overlay",
   "sbr-macros",
+  "text-sys",
   "xtask"
 ]
 
 [workspace.dependencies]
 wgpu = { version = "26" }
+pkg-config = "0.3"
 
 util = { path = "sbr-util", package = "sbr-util" }
 rasterize = { path = "sbr-rasterize", package = "sbr-rasterize" }

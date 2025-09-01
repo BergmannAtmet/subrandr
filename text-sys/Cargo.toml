@@ -2,3 +2,6 @@
 name = "text-sys"
 version = "0.1.0"
 edition = "2021"
+
+[build-dependencies]
+pkg-config = { workspace = true }
